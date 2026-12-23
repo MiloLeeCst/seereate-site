@@ -1,304 +1,117 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SeeReate</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: radial-gradient(circle at 50% 35%, #07163d 0%, #020817 55%, #01040f 100%);
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        body {
-            position: relative;
-        }
-
-        .page {
-            position: relative;
-            min-height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px 60px;
-            background:
-                radial-gradient(circle at 50% 40%, rgba(23, 72, 170, 0.22), transparent 28%),
-                radial-gradient(circle at 20% 20%, rgba(39, 103, 255, 0.10), transparent 25%),
-                radial-gradient(circle at 80% 80%, rgba(97, 145, 255, 0.08), transparent 25%);
-        }
-
-        .page::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(to bottom, rgba(255,255,255,0.025), transparent 25%, transparent 75%, rgba(255,255,255,0.015)),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 42px 42px, 42px 42px;
-            opacity: 0.18;
-            pointer-events: none;
-        }
-
-        .stars {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .star {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.9);
-            box-shadow: 0 0 8px rgba(255,255,255,0.7);
-            animation: twinkle ease-in-out infinite, drift linear infinite;
-        }
-
-        .star.s1  { top: 10%; left: 14%; width: 2px; height: 2px; animation-duration: 3.2s, 19s; animation-delay: 0s, 0s; }
-        .star.s2  { top: 18%; left: 70%; width: 3px; height: 3px; animation-duration: 4.1s, 24s; animation-delay: 1s, 0s; }
-        .star.s3  { top: 26%; left: 88%; width: 2px; height: 2px; animation-duration: 2.8s, 21s; animation-delay: 0.6s, 0s; }
-        .star.s4  { top: 36%; left: 8%;  width: 2px; height: 2px; animation-duration: 5s, 26s; animation-delay: 1.2s, 0s; }
-        .star.s5  { top: 42%; left: 78%; width: 3px; height: 3px; animation-duration: 3.6s, 18s; animation-delay: 0.3s, 0s; }
-        .star.s6  { top: 52%; left: 15%; width: 2px; height: 2px; animation-duration: 4.6s, 20s; animation-delay: 1.5s, 0s; }
-        .star.s7  { top: 60%; left: 85%; width: 2px; height: 2px; animation-duration: 3.9s, 25s; animation-delay: 0.8s, 0s; }
-        .star.s8  { top: 68%; left: 30%; width: 3px; height: 3px; animation-duration: 4.8s, 22s; animation-delay: 1.7s, 0s; }
-        .star.s9  { top: 76%; left: 60%; width: 2px; height: 2px; animation-duration: 3.4s, 20s; animation-delay: 0.5s, 0s; }
-        .star.s10 { top: 84%; left: 10%; width: 2px; height: 2px; animation-duration: 4.2s, 27s; animation-delay: 1.1s, 0s; }
-        .star.s11 { top: 15%; left: 45%; width: 2px; height: 2px; animation-duration: 3.5s, 17s; animation-delay: 0.2s, 0s; }
-        .star.s12 { top: 72%; left: 92%; width: 3px; height: 3px; animation-duration: 4.7s, 23s; animation-delay: 0.9s, 0s; }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 980px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .logo-wrap {
-            margin-bottom: 18px;
-        }
-
-        .logo-wrap img {
-            width: 450px;
-            max-width: 100vw;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-            filter: drop-shadow(0 0 28px rgba(67, 133, 255, 0.28));
-}
-
-        h1 {
-            font-size: clamp(58px, 9vw, 108px);
-            line-height: 1;
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            margin-bottom: 18px;
-            text-shadow: 0 10px 40px rgba(0,0,0,0.35);
-        }
-
-        .slogan {
-            font-size: clamp(18px, 2.2vw, 24px);
-            color: rgba(255,255,255,0.82);
-            letter-spacing: 0.06em;
-            margin-bottom: 20px;
-        }
-
-        .coming {
-            font-size: 14px;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.55);
-            margin-bottom: 46px;
-        }
-
-        .intro-card {
-            width: 100%;
-            max-width: 820px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 24px;
-            padding: 28px 26px;
-            backdrop-filter: blur(14px);
-            box-shadow: 0 20px 70px rgba(0,0,0,0.28);
-        }
-
-        .intro-title {
-            font-size: 14px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: #8fb7ff;
-            margin-bottom: 16px;
-        }
-
-        .intro-text {
-            font-size: 17px;
-            line-height: 1.95;
-            color: rgba(255,255,255,0.78);
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .feature-list {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-top: 28px;
-        }
-
-        .feature-item {
-            padding: 18px 16px;
-            border-radius: 18px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .feature-item strong {
-            display: block;
-            font-size: 15px;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
-
-        .feature-item span {
-            display: block;
-            font-size: 13px;
-            line-height: 1.75;
-            color: rgba(255,255,255,0.62);
-        }
-
-        .fade-up {
-            opacity: 0;
-            transform: translateY(38px);
-            animation: riseUp 1s ease forwards;
-        }
-
-        .delay-1 { animation-delay: 0.15s; }
-        .delay-2 { animation-delay: 0.35s; }
-        .delay-3 { animation-delay: 0.55s; }
-        .delay-4 { animation-delay: 0.8s; }
-
-        @keyframes riseUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes twinkle {
-            0%, 100% {
-                opacity: 0.18;
-                transform: scale(0.85);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
-            }
-        }
-
-        @keyframes drift {
-            0% {
-                transform: translateY(0px) translateX(0px);
-            }
-            50% {
-                transform: translateY(-12px) translateX(8px);
-            }
-            100% {
-                transform: translateY(0px) translateX(0px);
-            }
-        }
-
-        @media (max-width: 820px) {
-            .intro-card {
-                padding: 24px 18px;
-            }
-
-            .feature-list {
-                grid-template-columns: 1fr;
-            }
-
-            .intro-text {
-                font-size: 15px;
-                line-height: 1.9;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SeeReate is an upcoming AI platform for visual creation. See to Create.">
+  <title>SeeReate — See to Create</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: light; --ink:#191916; --accent:#fa5021; --line:#dcdcd5 }
+    body { margin:0 auto; max-width:1640px; padding:0 6%; background:#faf9f5; color:var(--ink); font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif }
+    h1,h2,p,figure { margin:0 }
+    header,.brand,.status,button,figcaption { display:flex; align-items:center }
+    header { justify-content:space-between; height:clamp(82px,11vh,112px); border-bottom:1px solid var(--line) }
+    .brand { font-size:27px; font-weight:700; letter-spacing:-1.4px; gap:9px }
+    .brand svg { width:43px; color:var(--accent) }
+    .status { gap:10px; font-size:14px; font-weight:500 }
+    .status::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 5px #ffe6d9 }
+    .hero { display:grid; grid-template-columns:44% 56%; align-items:center; min-height:63vh; padding:3vw 0 2vw }
+    h1 { font-size:min(9.4vw,150px); line-height:.9; letter-spacing:-.055em; margin-left:-.05em; font-weight:600 }
+    h1 span { color:var(--accent) }
+    .copy p { margin:30px 0; max-width:21em; font-size:clamp(18px,1.46vw,23px); letter-spacing:-.023em; color:#595954; line-height:1.45 }
+    button { background:none; color:inherit; border:1px solid #cfcec7; border-radius:50px; cursor:pointer; font:inherit; justify-content:center; transition:background .2s,color .2s }
+    button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65 }
+    .about { gap:22px; padding:15px 24px; font-size:15px; font-weight:500; background:var(--ink); color:white; border:0 }
+    .about:hover { background:#bd370f }
+    figure { min-width:0 }
+    canvas { display:block; width:110%; margin:-2% -5% -1%; aspect-ratio:1.46 }
+    figcaption { justify-content:center; gap:20px; margin:12px auto }
+    #label { font:12px Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:#54544e; min-width:16ch; text-align:center }
+    .round { width:40px; height:40px; padding:0 }
+    .round:hover { background:var(--ink); color:white }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); padding:3vw 0 4vw }
+    article { padding:0 3vw }
+    article:first-child { padding-left:0 }
+    article:last-child { padding-right:0 }
+    article + article { border-left:1px solid var(--line) }
+    article svg { display:block; width:34px; height:34px; fill:none; stroke:var(--accent); stroke-width:1.55; margin-bottom:18px }
+    h2 { font-size:clamp(20px,1.6vw,25px); line-height:1.2; letter-spacing:-.03em; font-weight:600 }
+    article p,dialog p { color:#63635e; margin-top:10px; max-width:36ch; text-wrap:pretty }
+    dialog { width:min(90%,480px); border:none; border-radius:24px; padding:38px; color:inherit; background:#faf9f5 }
+    dialog::backdrop { background:#201a1359 }
+    dialog button { position:absolute; top:16px; right:16px }
+    dialog h2 { margin:22px 0 }
+    dialog p { max-width:none }
+    @media(max-width:800px) {
+      header { height:76px }
+      .brand { font-size:22px; gap:6px }
+      .brand svg { width:34px }
+      .status { font-size:12px }
+      .hero { display:block; padding:48px 0 32px }
+      h1 { font-size:min(21vw,122px) }
+      .copy p { margin:22px 0 }
+      canvas { margin-top:20px }
+      .features { display:block; padding:0 0 20px }
+      .features article { position:relative; padding:25px 0 25px 52px }
+      article svg { position:absolute; left:0; top:23px }
+      article + article { border:0; border-top:1px solid var(--line) }
+      article p { max-width:none }
+    }
+  </style>
 </head>
-
 <body>
-    <div class="page">
-        <div class="stars">
-            <span class="star s1"></span>
-            <span class="star s2"></span>
-            <span class="star s3"></span>
-            <span class="star s4"></span>
-            <span class="star s5"></span>
-            <span class="star s6"></span>
-            <span class="star s7"></span>
-            <span class="star s8"></span>
-            <span class="star s9"></span>
-            <span class="star s10"></span>
-            <span class="star s11"></span>
-            <span class="star s12"></span>
-        </div>
-
-        <main class="container">
-            <div class="logo-wrap fade-up delay-1">
-                <img src="image.png" alt="SeeReate Logo" />
-            </div>
-
-            <h1 class="fade-up delay-2">SeeReate</h1>
-
-            <div class="slogan fade-up delay-2">
-                See to Create
-            </div>
-
-            <div class="coming fade-up delay-3">
-                Launching Soon
-            </div>
-
-            <section class="intro-card fade-up delay-4">
-                <div class="intro-title">About SeeReate</div>
-
-                <div class="intro-text">
-                    SeeReate is a visual creation platform built for the next generation of intelligent content experiences.
-                    By connecting perception, creativity, and AI-driven generation, SeeReate aims to transform ideas into
-                    expressive visual outcomes with clarity, efficiency, and imagination.
-                </div>
-
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <strong>Visual Intelligence</strong>
-                        <span>Empowering creative workflows with perceptive and intelligent generation capabilities.</span>
-                    </div>
-                    <div class="feature-item">
-                        <strong>Creative Experience</strong>
-                        <span>Designed to make digital creation more fluid, expressive, and accessible.</span>
-                    </div>
-                    <div class="feature-item">
-                        <strong>Future-Oriented Design</strong>
-                        <span>Built with a modern product vision for the coming era of AI-native visual systems.</span>
-                    </div>
-                </div>
-            </section>
-        </main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M3 18Q24 -9 45 18Q24 45 3 18Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="none"/>
+        <circle cx="24" cy="18" r="8" fill="currentColor"/>
+      </svg>SeeReate
     </div>
+    <div class="status">Launching Soon</div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Introducing SeeReate">
+      <div class="copy">
+        <h1>See to<br>Create<span>.</span></h1>
+        <p>An AI-powered visual creation platform that turns ideas into images.</p>
+        <button class="about" aria-haspopup="dialog">About SeeReate
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </button>
+      </div>
+      <figure>
+        <canvas width="1752" height="1200" role="img" aria-label="An abstract sculpture drawn with fine orange lines"></canvas>
+        <figcaption>
+          <button class="round" aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+          <span id="label" aria-live="polite"></span>
+          <button class="round" aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="features" aria-label="Our approach">
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 16Q16-5 31 16Q16 37 1 16Z"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>
+        <h2>Visual Intelligence</h2>
+        <p>Our aim is to help AI interpret the colors, shapes, and mood you have in mind.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="7" ry="15" transform="rotate(45 16 16)"/><ellipse cx="16" cy="16" rx="7" ry="15" transform="rotate(-45 16 16)"/></svg>
+        <h2>Creative Experience</h2>
+        <p>We want to make it easy to explore ideas and refine the details.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3l14 7-14 7ZM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>
+        <h2>Future-Oriented Design</h2>
+        <p>A creative workspace designed to evolve with new ways of generating visuals.</p>
+      </article>
+    </section>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button class="round" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    <h2 id="title">About SeeReate</h2>
+    <p>SeeReate is a visual creation platform in development. Our goal is to help people turn the things they see and imagine into original visuals with AI.</p>
+    <p>“See to Create” is the idea behind the name. A color, a texture, or a shape can be the starting point for something new.</p>
+  </dialog>
+  <script src="art.js"></script>
 </body>
 </html>
